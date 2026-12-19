@@ -1,0 +1,1846 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ВетКлініка — Ветеринарний центр</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-group">
+          <span class="top-item"
+            ><span class="top-badge-247">24/7</span> Екстрена допомога цілодобово</span
+          >
+          <span class="top-item">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"
+              />
+            </svg>
+            <a class="top-phone" href="tel:+380964307623">(096) 430-76-23</a>
+          </span>
+        </div>
+        <div class="top-bar-group">
+          <span class="top-item">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            м. Лісове, вул. Зелена, 14
+          </span>
+          <span class="top-item">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            Пн–Сб 09:00–20:00 <small>· Нд 09:00–18:00</small>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <div class="header-inner">
+        <div class="brand" onclick="switchTab('appointments')">
+          <svg
+            class="brand-logo-svg"
+            viewBox="0 0 48 48"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 22 L24 7 L42 22 V41 H6 Z"
+              fill="#e4ece8"
+              stroke="#2f5d50"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M24 35 C24 35 14 29 14 22.5 C14 19 16.8 16.5 19.8 16.5 C21.6 16.5 23.2 17.4 24 18.8 C24.8 17.4 26.4 16.5 28.2 16.5 C31.2 16.5 34 19 34 22.5 C34 29 24 35 24 35 Z"
+              fill="#b8502f"
+            />
+            <path
+              d="M16 25 H20 L22 21 L25 29 L27 25 H32"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div class="brand-text-wrap">
+            <div class="brand-name">Вет<span class="part-green">Клініка</span></div>
+            <div class="brand-sub">Ветеринарний центр</div>
+          </div>
+        </div>
+
+        <nav aria-label="Основна навігація">
+          <button
+            type="button"
+            class="nav-link active"
+            data-tab="appointments"
+            onclick="switchTab('appointments')"
+          >
+            Головна
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-tab="patients"
+            data-perm="view_private"
+            onclick="switchTab('patients')"
+          >
+            Пацієнти
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-tab="services"
+            onclick="switchTab('services')"
+          >
+            Послуги
+          </button>
+          <button type="button" class="nav-link" data-tab="doctors" onclick="switchTab('doctors')">
+            Лікарі
+          </button>
+          <button type="button" class="nav-link" data-tab="about" onclick="switchTab('about')">
+            Про клініку
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-tab="reports"
+            data-perm="reports"
+            onclick="switchTab('reports')"
+          >
+            Звіти
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <div class="account-box" id="accountBox"></div>
+          <button type="button" class="btn-cta" onclick="goToPatientsForm()">
+            Записатися на прийом
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="tab-appointments" class="tab-section active">
+        <div class="hero-banner">
+          <div class="hero-art">
+            <img data-photo="hero" alt="Лікарка слухає серце кота стетоскопом" />
+          </div>
+          <div class="hero-overlay"></div>
+          <div class="hero-inner">
+            <div class="hero-content">
+              <span class="hero-kicker">Терапія · Діагностика · Хірургія</span>
+              <h1 class="hero-title">Ветеринарний центр «ВетКлініка»</h1>
+              <p class="hero-desc">
+                Комплексний догляд за собаками, котами, птахами та гризунами: планові огляди,
+                вакцинація, УЗД, лабораторні аналізи, рентген, стоматологія та супровід після
+                операцій в одному місці.
+              </p>
+              <div class="hero-chips">
+                <span>Первинний огляд 30–40 хв</span>
+                <span>Результати аналізів у день візиту</span>
+                <span>Екстрена допомога 24/7</span>
+              </div>
+              <div class="hero-actions">
+                <button type="button" class="btn-cta" onclick="goToPatientsForm()">
+                  Записатися на прийом
+                </button>
+                <button type="button" class="btn-ghost" onclick="switchTab('services')">
+                  Переглянути прайс
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="block-section">
+            <div class="section-head-row">
+              <div>
+                <h2 class="showcase-heading">Ключові напрямки допомоги</h2>
+                <p class="section-lead">
+                  Натисніть на картку, щоб перейти до тарифів, опису обладнання або форми запису.
+                </p>
+              </div>
+              <button type="button" class="text-link-btn" onclick="switchTab('services')">
+                Усі послуги →
+              </button>
+            </div>
+            <div class="showcase-grid">
+              <article class="showcase-card" onclick="switchTab('services')">
+                <div class="showcase-media">
+                  <img
+                    class="showcase-photo"
+                    data-photo="therapy"
+                    style="object-position: 62% 30%"
+                    alt="Терапевт оглядає золотистого ретривера"
+                  />
+                  <span class="showcase-pill">Терапія та чекап</span>
+                </div>
+                <div class="showcase-body">
+                  <strong>Первинний огляд і консультація</strong>
+                  <p>
+                    Термометрія, аускультація, оцінка слизових, шкіри, зубів і план обстежень без
+                    зайвих призначень.
+                  </p>
+                  <div class="chips">
+                    <span class="chip">Огляд</span><span class="chip">Консультація</span
+                    ><span class="chip">План обстежень</span>
+                  </div>
+                  <dl class="facts">
+                    <div>
+                      <dt>Тривалість</dt>
+                      <dd>30–40 хвилин</dd>
+                    </div>
+                    <div>
+                      <dt>Що перевіряє лікар</dt>
+                      <dd>
+                        Температуру, серце й легені, слизові, шкіру, вуха, зуби, лімфовузли та вагу.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Порада власнику</dt>
+                      <dd>Запишіть, коли почалися симптоми, що тварина їла й пила останні дні.</dd>
+                    </div>
+                  </dl>
+                  <span class="showcase-meta">Від 350 грн · Перейти до послуг</span>
+                </div>
+              </article>
+
+              <article class="showcase-card" onclick="switchTab('services')">
+                <div class="showcase-media">
+                  <img
+                    class="showcase-photo"
+                    data-photo="diagnostic"
+                    style="object-position: 50% 35%"
+                    alt="Аускультація кота стетоскопом"
+                  />
+                  <span class="showcase-pill">Діагностика</span>
+                </div>
+                <div class="showcase-body">
+                  <strong>Аналізи, УЗД та рентген</strong>
+                  <p>
+                    Загальний і біохімічний аналіз крові, УЗД черевної порожнини та рентген із
+                    висновком у день звернення.
+                  </p>
+                  <div class="chips">
+                    <span class="chip">Кров</span><span class="chip">УЗД</span
+                    ><span class="chip">Рентген</span>
+                  </div>
+                  <dl class="facts">
+                    <div>
+                      <dt>Тривалість</dt>
+                      <dd>Забір крові ≈ 10 хв, УЗД 20–30 хв, рентген 15–20 хв</dd>
+                    </div>
+                    <div>
+                      <dt>Що перевіряє лікар</dt>
+                      <dd>
+                        Печінку, нирки, глюкозу, запальні маркери, органи черевної порожнини, кістки
+                        та грудну клітку.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Порада власнику</dt>
+                      <dd>
+                        Перед біохімією та УЗД — 8–12 годин без корму, вода у вільному доступі.
+                      </dd>
+                    </div>
+                  </dl>
+                  <span class="showcase-meta">Від 700 грн · Перейти до послуг</span>
+                </div>
+              </article>
+
+              <article class="showcase-card" onclick="switchTab('about')">
+                <div class="showcase-media">
+                  <img
+                    class="showcase-photo"
+                    data-photo="surgery"
+                    style="object-position: 50% 72%"
+                    alt="Операційний блок та стаціонар клініки"
+                  />
+                  <span class="showcase-pill">Хірургія та стаціонар</span>
+                </div>
+                <div class="showcase-body">
+                  <strong>Планові та ургентні втручання</strong>
+                  <p>
+                    Стерилізація, кастрація, видалення новоутворень, інфузійна терапія та
+                    післяопераційний моніторинг.
+                  </p>
+                  <div class="chips">
+                    <span class="chip">Стерилізація</span><span class="chip">Кастрація</span
+                    ><span class="chip">Стаціонар</span>
+                  </div>
+                  <dl class="facts">
+                    <div>
+                      <dt>Тривалість</dt>
+                      <dd>Операція орієнтовно 40–90 хв, далі спостереження в стаціонарі</dd>
+                    </div>
+                    <div>
+                      <dt>Що перевіряє лікар</dt>
+                      <dd>
+                        Передопераційні аналізи, роботу серця, ризики анестезії, стан рани та
+                        контроль болю.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Порада власнику</dt>
+                      <dd>
+                        Голодну паузу узгодьте з хірургом; для дому підготуйте комірець або попону.
+                      </dd>
+                    </div>
+                  </dl>
+                  <span class="showcase-meta">24/7 · Обладнання клініки</span>
+                </div>
+              </article>
+
+              <article class="showcase-card" onclick="goToPatientsForm()">
+                <div class="showcase-media">
+                  <img
+                    class="showcase-photo"
+                    data-photo="meet"
+                    style="object-position: 50% 30%"
+                    alt="Кіт і собака на огляді в клініці"
+                  />
+                  <span class="showcase-pill">Для всіх видів</span>
+                </div>
+                <div class="showcase-body">
+                  <strong>Індивідуальні протоколи догляду</strong>
+                  <p>
+                    Окремі підходи до вакцинації, обробки від паразитів і харчування для собак,
+                    котів, птахів та гризунів.
+                  </p>
+                  <div class="chips">
+                    <span class="chip">Собаки</span><span class="chip">Коти</span
+                    ><span class="chip">Птахи</span><span class="chip">Гризуни</span>
+                  </div>
+                  <dl class="facts">
+                    <div>
+                      <dt>Тривалість</dt>
+                      <dd>30–45 хвилин разом із розмовою про утримання</dd>
+                    </div>
+                    <div>
+                      <dt>Що перевіряє лікар</dt>
+                      <dd>Вагу, раціон, ектопаразитів, вакцинальний статус і умови утримання.</dd>
+                    </div>
+                    <div>
+                      <dt>Порада власнику</dt>
+                      <dd>
+                        Сфотографуйте корм і місце утримання; для птахів і гризунів — також клітку
+                        та годівницю.
+                      </dd>
+                    </div>
+                  </dl>
+                  <span class="showcase-meta">Записати пацієнта</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="block-section">
+            <div class="section-head-row">
+              <div>
+                <h2 class="showcase-heading">Як проходять прийоми та процедури</h2>
+                <p class="section-lead">
+                  Спокійна фіксація, одноразові витратні матеріали та покрокове пояснення кожної
+                  маніпуляції власнику.
+                </p>
+              </div>
+              <button type="button" class="text-link-btn" onclick="switchTab('doctors')">
+                Команда лікарів →
+              </button>
+            </div>
+            <div class="gallery-grid">
+              <div class="gallery-card">
+                <div class="gallery-media">
+                  <img
+                    data-photo="kitten"
+                    style="object-position: 50% 28%"
+                    alt="Огляд сірого кота в кабінеті"
+                  />
+                </div>
+                <div class="gallery-cap">
+                  <strong>Низькостресовий огляд котів</strong>
+                  <span
+                    >Делікатний контакт і контроль життєвих показників у тихому оглядовому
+                    кабінеті.</span
+                  >
+                  <div class="chips">
+                    <span class="chip">Коти</span><span class="chip">15–20 хв</span
+                    ><span class="chip chip--terra">Без поспіху</span>
+                  </div>
+                  <span
+                    >Лікар оцінює поведінку, дихання, пульс і стан шерсті. Порада: візьміть улюблену
+                    ковдру з домашнім запахом.</span
+                  >
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-media">
+                  <img
+                    data-photo="images"
+                    style="object-position: 45% 30%"
+                    alt="Консиліум лікарів з котом"
+                  />
+                </div>
+                <div class="gallery-cap">
+                  <strong>Командний розбір складних випадків</strong>
+                  <span
+                    >Терапевт і профільний спеціаліст звіряють анамнез та результати тестів
+                    разом.</span
+                  >
+                  <div class="chips">
+                    <span class="chip">Консиліум</span><span class="chip">+10–15 хв</span
+                    ><span class="chip chip--terra">Один план лікування</span>
+                  </div>
+                  <span
+                    >Лікарі зіставляють аналізи, знімки та історію хвороби. Порада: принесіть усі
+                    попередні виписки й результати.</span
+                  >
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-media">
+                  <img
+                    data-photo="pooch"
+                    style="object-position: 94% 30%"
+                    alt="Лікарка проводить огляд собаки"
+                  />
+                </div>
+                <div class="gallery-cap">
+                  <strong>Профілактика та адаптація собак</strong>
+                  <span
+                    >Позитивне підкріплення під час огляду, перевірка вух, очей і зубного
+                    ряду.</span
+                  >
+                  <div class="chips">
+                    <span class="chip">Собаки</span><span class="chip">20–30 хв</span
+                    ><span class="chip chip--terra">Смаколики дозволені</span>
+                  </div>
+                  <span
+                    >Лікар дивиться вуха, очі, ясна, лапи та шкіру. Порада: візьміть короткий
+                    повідець і улюблений смаколик.</span
+                  >
+                </div>
+              </div>
+              <div class="gallery-card">
+                <div class="gallery-media">
+                  <img
+                    data-photo="diagnostic"
+                    style="object-position: 50% 30%"
+                    alt="Клінічний огляд у кабінеті"
+                  />
+                </div>
+                <div class="gallery-cap">
+                  <strong>Контроль серця та дихання</strong>
+                  <span
+                    >Прослуховування легень і серця перед вакцинацією та плановими
+                    процедурами.</span
+                  >
+                  <div class="chips">
+                    <span class="chip">Аускультація</span><span class="chip">5–10 хв</span
+                    ><span class="chip chip--terra">Перед щепленням</span>
+                  </div>
+                  <span
+                    >Лікар слухає ритм серця, шуми та хрипи. Порада: не годуйте тварину великою
+                    порцією за годину до огляду.</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-split">
+            <div>
+              <div class="feature-badge-row">
+                <div class="feature-icon-box" aria-hidden="true">
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                </div>
+                <h3>Як підготувати тварину до візиту</h3>
+              </div>
+              <p>
+                Правильна підготовка економить час на прийомі й допомагає отримати точні результати
+                аналізів та УЗД з першого разу.
+              </p>
+              <ul class="checklist">
+                <li>
+                  <strong>Голодна дієта:</strong> перед біохімією крові або УЗД — 8–12 годин без
+                  корму (вода залишається у вільному доступі).
+                </li>
+                <li>
+                  <strong>Документи:</strong> ветпаспорт, попередні виписки, список ліків і кормів,
+                  які отримує улюбленець.
+                </li>
+                <li>
+                  <strong>Безпечне транспортування:</strong> жорстка переноска для котів і гризунів,
+                  повідець та намордник для великих собак.
+                </li>
+                <li>
+                  <strong>Симптоми:</strong> запишіть або зніміть на відео кашель, кульгавість,
+                  судоми — це допомагає лікарю.
+                </li>
+                <li>
+                  <strong>Зразки:</strong> для аналізу сечі чи калу візьміть чистий контейнер і
+                  свіжий зразок, якщо лікар про це просив.
+                </li>
+                <li>
+                  <strong>Прийом ліків:</strong> не давайте людських препаратів без призначення
+                  лікаря — багато з них небезпечні для тварин.
+                </li>
+              </ul>
+              <div class="chips" style="margin-bottom: 18px">
+                <span class="chip">Приходьте за 10 хв до візиту</span
+                ><span class="chip">Перевірте ветпаспорт</span
+                ><span class="chip">Візьміть улюблений смаколик</span>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="goToPatientsForm()">
+                Створити картку пацієнта
+              </button>
+            </div>
+            <div class="feature-side">
+              <div class="feature-photo-box">
+                <img
+                  data-photo="exam"
+                  style="object-position: 45% 30%"
+                  alt="Лікарка оглядає кота"
+                />
+              </div>
+              <div class="tip-box">
+                <b>Перша візита — спокійна візита</b>Попередьте реєстратора, якщо тварина боїться
+                незнайомих людей чи кусається: лікар підготує окремий кабінет і м’яку фіксацію.
+              </div>
+            </div>
+          </div>
+
+          <div class="block-section">
+            <div class="section-head-row">
+              <div>
+                <h2 class="showcase-heading">Підготовка залежно від виду</h2>
+                <p class="section-lead">
+                  Короткі нагадування, що взяти з собою та на що звернути увагу перед візитом.
+                </p>
+              </div>
+            </div>
+            <div class="prep-grid" style="margin-top: 0">
+              <div class="prep-card">
+                <h3>Коти</h3>
+                <ul>
+                  <li>Жорстка переноска, зверху відкривається</li>
+                  <li>Серветка з домашнім запахом</li>
+                  <li>Не годувати за 8–12 год до УЗД/аналізів</li>
+                </ul>
+                <div class="chips"><span class="chip">Тиха зона очікування</span></div>
+              </div>
+              <div class="prep-card">
+                <h3>Собаки</h3>
+                <ul>
+                  <li>Повідець, за потреби — намордник</li>
+                  <li>Прогулянка перед прийомом</li>
+                  <li>Знімайте на відео кульгавість чи кашель</li>
+                </ul>
+                <div class="chips"><span class="chip">Смаколики для заохочення</span></div>
+              </div>
+              <div class="prep-card">
+                <h3>Гризуни та птахи</h3>
+                <ul>
+                  <li>Невелика тепла переноска без протягів</li>
+                  <li>Фото клітки, годівниці та корму</li>
+                  <li>Не купайте напередодні візиту</li>
+                </ul>
+                <div class="chips"><span class="chip">Лікар екзотів</span></div>
+              </div>
+              <div class="prep-card">
+                <h3>Тварини 7+ років</h3>
+                <ul>
+                  <li>Огляд кожні 6 місяців</li>
+                  <li>Базовий аналіз крові й оцінка серця</li>
+                  <li>Список усіх ліків та добавок</li>
+                </ul>
+                <div class="chips"><span class="chip">Гериатричний чекап</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="how-grid">
+            <div class="how-card">
+              <span class="how-n">1</span>
+              <h3>Оберіть напрямок</h3>
+              <p>Звірте вартість процедур у розділі «Послуги» або уточніть підготовку у лікаря.</p>
+              <div class="chips">
+                <span class="chip">≈ 2 хвилини</span><span class="chip">Прайс онлайн</span>
+              </div>
+            </div>
+            <div class="how-card">
+              <span class="how-n">2</span>
+              <h3>Заповніть картку</h3>
+              <p>
+                Вкажіть кличку, вид, контакти власника, дату й примітки щодо алергій чи хронічних
+                станів.
+              </p>
+              <div class="chips">
+                <span class="chip">≈ 3 хвилини</span><span class="chip">Алергії та терапія</span>
+              </div>
+            </div>
+            <div class="how-card">
+              <span class="how-n">3</span>
+              <h3>Контролюйте статус</h3>
+              <p>Відстежуйте заплановані, виконані та скасовані прийоми у таблиці нижче.</p>
+              <div class="chips">
+                <span class="chip">Фільтр за статусом</span
+                ><span class="chip">Пошук за кличкою</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="why">
+            <h2 class="sub-h">Стандарти роботи центру</h2>
+            <div class="why-grid">
+              <div>
+                <b>Маршрутизація без черг</b
+                ><span
+                  >Пацієнти з дихальною недостатністю, травмами чи судомами проходять огляд у
+                  пріоритеті.</span
+                >
+              </div>
+              <div>
+                <b>Командний підхід</b
+                ><span
+                  >Терапевт, хірург, дерматолог і фахівець УЗД звіряють анамнез у єдиній
+                  картці.</span
+                >
+              </div>
+              <div>
+                <b>Прозорий кошторис</b
+                ><span
+                  >Орієнтовна сума та перелік маніпуляцій узгоджуються до початку процедур.</span
+                >
+              </div>
+              <div>
+                <b>Одноразові матеріали</b
+                ><span
+                  >Голки, рукавички та пелюшки для кожного пацієнта; столи дезінфікують після
+                  кожного прийому.</span
+                >
+              </div>
+              <div>
+                <b>Пояснення простою мовою</b
+                ><span
+                  >Лікар розповідає, що знайшов, які є варіанти лікування та чого очікувати
+                  вдома.</span
+                >
+              </div>
+              <div>
+                <b>Письмові рекомендації</b
+                ><span
+                  >Після візиту власник отримує схему лікування, дозування та дату контрольного
+                  огляду.</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="block-section">
+            <div class="section-head-row">
+              <div>
+                <h2 class="showcase-heading">Часті запитання власників</h2>
+                <p class="section-lead">
+                  Короткі відповіді про профілактику, аналізи та звернення у неробочий час.
+                </p>
+              </div>
+            </div>
+            <div class="faq-grid">
+              <div class="faq-item">
+                <h3>Як часто робити профілактичний чекап?</h3>
+                <p>
+                  Молодим і дорослим тваринам достатньо огляду раз на рік, а пацієнтам старше 7
+                  років — кожні 6 місяців разом із базовим аналізом крові.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Чи можна прийти без попереднього запису?</h3>
+                <p>
+                  У разі гострого болю, кровотечі, утрудненого дихання або отруєння приймаємо без
+                  черги. Для планових щеплень і УЗД краще обрати час заздалегідь.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Що робити після вакцинації?</h3>
+                <p>
+                  Протягом 24–48 годин уникайте купання, протягів та надмірних навантажень. Невелика
+                  сонливість допустима, але при набряку чи блюванні одразу зверніться до лікаря.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Чи зберігається історія звернень у системі?</h3>
+                <p>
+                  Так, у цьому вебзастосунку картки пацієнтів, послуги та статуси прийомів
+                  зберігаються локально у браузері та оновлюються миттєво.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Скільки триває підготовка до операції?</h3>
+                <p>
+                  Зазвичай потрібні передопераційний огляд і аналізи крові, а також голодна пауза за
+                  вказівкою хірурга. Точний перелік узгоджується після первинного огляду.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Чи можна залишити тварину в стаціонарі?</h3>
+                <p>
+                  Так, після операцій і складних процедур пацієнти перебувають під наглядом лікаря з
+                  інфузійною терапією та контролем показників. Умови узгоджуються окремо.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Що взяти з собою на перший візит?</h3>
+                <p>
+                  Ветеринарний паспорт, виписки, список кормів і ліків, а також фото чи відео
+                  симптомів. Для кота — переноску, для собаки — повідець.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Як дізнатися остаточну вартість?</h3>
+                <p>
+                  Орієнтовна сума наведена у розділі «Послуги». Обсяг маніпуляцій і підсумок
+                  узгоджує лікар після огляду, до початку процедур.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lock-note" data-noperm="view_private">
+            <b>Журнал записів і статистика доступні після входу.</b>
+            <span>Увійдіть як реєстратор, лікар або адміністратор.</span>
+            <button type="button" class="text-link-btn" onclick="openLogin()">Увійти</button>
+          </div>
+          <div id="homePrivate" data-perm="view_private">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-label">Усього записів</div>
+                <div class="stat-value" id="statTotal">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Заплановано</div>
+                <div class="stat-value" id="statPlanned">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Виконано</div>
+                <div class="stat-value" id="statCompleted">0</div>
+              </div>
+              <div class="stat-card stat-amber">
+                <div class="stat-label">Дохід (виконані)</div>
+                <div class="stat-value" id="statRevenue">0 грн</div>
+              </div>
+            </div>
+
+            <div class="section-head-row" style="margin-top: 24px">
+              <div>
+                <h2 class="showcase-heading">Журнал записів на прийом</h2>
+                <p class="section-lead">
+                  Фільтруйте прийоми за статусом або шукайте за кличкою, власником, лікарем чи
+                  послугою.
+                </p>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="toolbar">
+                <input
+                  type="text"
+                  id="appSearch"
+                  placeholder="Пошук за кличкою, власником, лікарем або послугою..."
+                  oninput="renderAppointments()"
+                />
+                <select
+                  id="appStatusFilter"
+                  onchange="renderAppointments()"
+                  style="width: auto; min-width: 170px"
+                >
+                  <option value="all">Усі статуси</option>
+                  <option value="Заплановано">Заплановано</option>
+                  <option value="Виконано">Виконано</option>
+                  <option value="Скасовано">Скасовано</option>
+                </select>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-perm="add_patient"
+                  onclick="goToPatientsForm()"
+                >
+                  + Новий запис
+                </button>
+              </div>
+              <div class="toolbar filters-row">
+                <div class="form-group">
+                  <label for="appDoctorFilter">Лікар</label
+                  ><select id="appDoctorFilter" onchange="renderAppointments()"></select>
+                </div>
+                <div class="form-group">
+                  <label for="appServiceFilter">Послуга</label
+                  ><select id="appServiceFilter" onchange="renderAppointments()"></select>
+                </div>
+                <div class="form-group">
+                  <label for="appFrom">Дата від</label
+                  ><input type="date" id="appFrom" onchange="renderAppointments()" />
+                </div>
+                <div class="form-group">
+                  <label for="appTo">Дата до</label
+                  ><input type="date" id="appTo" onchange="renderAppointments()" />
+                </div>
+                <div class="filter-actions">
+                  <button type="button" class="btn btn-soft" onclick="resetAppFilters()">
+                    Скинути фільтри
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-soft"
+                    data-perm="export"
+                    onclick="exportAppointments()"
+                  >
+                    Експорт CSV
+                  </button>
+                </div>
+              </div>
+              <div class="result-count" id="appCount"></div>
+            </div>
+
+            <div class="table-card" style="margin-bottom: 42px">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Дата</th>
+                      <th>Час</th>
+                      <th>Тварина</th>
+                      <th>Власник</th>
+                      <th>Послуга</th>
+                      <th>Лікар</th>
+                      <th>Ціна</th>
+                      <th>Статус</th>
+                      <th>Дія</th>
+                    </tr>
+                  </thead>
+                  <tbody id="appointmentsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-patients" class="tab-section">
+        <div
+          class="page-hero"
+          data-bg-photo="blood"
+          style="background-position: 65% 42%; min-height: 340px"
+        >
+          <div class="page-hero-inner">
+            <h1>Пацієнти та картки прийомів</h1>
+            <p>
+              Додавання пацієнта автоматично створює запис у журналі прийомів і підтягує базову
+              вартість обраної послуги.
+            </p>
+            <div class="chips">
+              <span class="chip">Собаки</span><span class="chip">Коти</span
+              ><span class="chip">Птахи</span><span class="chip">Гризуни</span>
+            </div>
+          </div>
+        </div>
+        <div class="container page-content">
+          <div class="info-row">
+            <div class="info-card">
+              <h3>Що вказати у картці</h3>
+              <p>
+                Кличку, вид, телефон власника, дату й час візиту, а також алергії чи поточну
+                терапію.
+              </p>
+              <div class="chips">
+                <span class="chip">≈ 3 хв на заповнення</span><span class="chip">Алергії</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <h3>Ветеринарний паспорт</h3>
+              <p>
+                Беріть документ на кожен візит для внесення серій вакцин та відміток про обробки.
+              </p>
+              <div class="chips">
+                <span class="chip">Серії вакцин</span
+                ><span class="chip">Обробки від паразитів</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <h3>Локальне збереження</h3>
+              <p>
+                Усі зміни автоматично зберігаються у <code>localStorage</code> браузера для швидкої
+                роботи без сервера.
+              </p>
+              <div class="chips">
+                <span class="chip">Без реєстрації</span><span class="chip">Миттєве оновлення</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lock-note" data-noperm="add_patient">
+            <b>Режим перегляду.</b
+            ><span>Додавати пацієнтів і створювати записи можуть реєстратор та адміністратор.</span>
+          </div>
+
+          <div class="panel-card" data-perm="add_patient">
+            <div class="panel-title">Додати пацієнта та створити запис на прийом</div>
+            <form id="patientForm" onsubmit="addPatient(event)" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="patName">Кличка *</label
+                  ><input type="text" id="patName" required placeholder="Наприклад: Рекс" />
+                </div>
+                <div class="form-group">
+                  <label for="patType">Вид тварини</label>
+                  <select id="patType">
+                    <option value="Собака">Собака</option>
+                    <option value="Кіт">Кіт</option>
+                    <option value="Гризун">Гризун</option>
+                    <option value="Птах">Птах</option>
+                    <option value="Інше">Інше</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="patOwner">Власник *</label
+                  ><input type="text" id="patOwner" required placeholder="Іван Петренко" />
+                </div>
+                <div class="form-group">
+                  <label for="patPhone">Телефон</label
+                  ><input type="tel" id="patPhone" placeholder="+380 67 000 00 00" />
+                </div>
+                <div class="form-group">
+                  <label for="patDate">Дата прийому</label><input type="date" id="patDate" />
+                </div>
+                <div class="form-group">
+                  <label for="patTime">Час прийому</label><input type="time" id="patTime" />
+                </div>
+                <div class="form-group">
+                  <label for="patService">Послуга</label
+                  ><select id="patService"></select>
+                </div>
+                <div class="form-group">
+                  <label for="patDoctor">Лікар</label
+                  ><select id="patDoctor"></select>
+                </div>
+                <div class="form-group full">
+                  <label for="patNotes">Примітки</label
+                  ><input
+                    type="text"
+                    id="patNotes"
+                    placeholder="Вік, вага, алергії, особливості догляду..."
+                  />
+                </div>
+              </div>
+              <div style="margin-top: 14px">
+                <button type="submit" class="btn btn-primary">+ Додати пацієнта</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="toolbar">
+              <input
+                type="text"
+                id="patSearch"
+                placeholder="Пошук за кличкою, власником, телефоном або примітками..."
+                oninput="renderPatients()"
+              />
+              <select
+                id="patSpeciesFilter"
+                onchange="renderPatients()"
+                style="width: auto; min-width: 160px"
+              >
+                <option value="all">Усі види</option>
+                <option value="Собака">Собаки</option>
+                <option value="Кіт">Коти</option>
+                <option value="Гризун">Гризуни</option>
+                <option value="Птах">Птахи</option>
+                <option value="Інше">Інше</option>
+              </select>
+              <button type="button" class="btn btn-soft" onclick="resetPatientFilters()">
+                Скинути
+              </button>
+              <button
+                type="button"
+                class="btn btn-soft"
+                data-perm="export"
+                onclick="exportPatients()"
+              >
+                Експорт CSV
+              </button>
+            </div>
+            <div class="result-count" id="patCount"></div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Кличка</th>
+                    <th>Вид</th>
+                    <th>Власник</th>
+                    <th>Телефон</th>
+                    <th>Дата прийому</th>
+                    <th>Час прийому</th>
+                    <th>Примітки</th>
+                    <th>Дія</th>
+                  </tr>
+                </thead>
+                <tbody id="patientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-services" class="tab-section">
+        <div class="page-hero" data-bg-photo="diagnostic" style="background-position: 50% 35%">
+          <div class="page-hero-inner">
+            <h1>Послуги та ціни</h1>
+            <p>
+              Базові тарифи на огляди, вакцинацію, діагностику, хірургію та стоматологію з
+              можливістю редагувати перелік.
+            </p>
+            <div class="chips">
+              <span class="chip">Прозорий кошторис</span
+              ><span class="chip">Орієнтовна тривалість</span
+              ><span class="chip">Підказки власникам</span>
+            </div>
+          </div>
+        </div>
+        <div class="container page-content">
+          <div class="section-header">
+            <h1>Вартість послуг</h1>
+            <p class="intro">
+              Остаточний обсяг маніпуляцій (наркоз, витратні матеріали, додаткові тести)
+              узгоджується після огляду. Тривалість наведено орієнтовно.
+            </p>
+          </div>
+          <div class="panel-card">
+            <div class="toolbar">
+              <input
+                type="text"
+                id="svcSearch"
+                placeholder="Пошук послуги за назвою, описом або тегом..."
+                oninput="renderServices()"
+              />
+              <select
+                id="svcSort"
+                onchange="renderServices()"
+                style="width: auto; min-width: 190px"
+              >
+                <option value="default">Без сортування</option>
+                <option value="price-asc">Ціна: від меншої</option>
+                <option value="price-desc">Ціна: від більшої</option>
+                <option value="name">Назва: А–Я</option>
+              </select>
+              <input
+                type="number"
+                id="svcMax"
+                min="0"
+                placeholder="Макс. ціна, грн"
+                oninput="renderServices()"
+                style="width: 160px"
+              />
+              <button type="button" class="btn btn-soft" onclick="resetServiceFilters()">
+                Скинути
+              </button>
+              <button
+                type="button"
+                class="btn btn-soft"
+                data-perm="export"
+                onclick="exportServices()"
+              >
+                Експорт CSV
+              </button>
+            </div>
+            <div class="result-count" id="svcCount"></div>
+          </div>
+
+          <div class="price-grid" id="priceGrid"></div>
+
+          <div class="section-header" style="margin-top: 6px">
+            <h2 class="sub-h">Як це виглядає на прийомі</h2>
+          </div>
+          <div class="photo-strip">
+            <div class="gallery-card">
+              <div class="gallery-media">
+                <img
+                  data-photo="vaccine"
+                  style="object-position: 55% 50%"
+                  alt="Вакцинація кошеняти"
+                />
+              </div>
+              <div class="gallery-cap">
+                <strong>Вакцинація</strong>
+                <span>Підбір препарату за віком і ризиками, відмітка у ветпаспорті.</span>
+                <div class="chips">
+                  <span class="chip">15–20 хв</span><span class="chip">Ветпаспорт</span>
+                </div>
+                <span>Порада: після щеплення 24–48 годин спокою, без купання та протягів.</span>
+              </div>
+            </div>
+            <div class="gallery-card">
+              <div class="gallery-media">
+                <img
+                  data-photo="blood"
+                  style="object-position: 60% 40%"
+                  alt="Забір крові та ін’єкція у собаки"
+                />
+              </div>
+              <div class="gallery-cap">
+                <strong>Забір крові та ін’єкції</strong>
+                <span>М’яка фіксація, одноразові матеріали й пояснення кожного кроку.</span>
+                <div class="chips">
+                  <span class="chip">10–15 хв</span><span class="chip">Аналізи</span>
+                </div>
+                <span
+                  >Порада: для біохімії — 8–12 годин без корму, воду залишайте у вільному
+                  доступі.</span
+                >
+              </div>
+            </div>
+            <div class="gallery-card">
+              <div class="gallery-media">
+                <img
+                  data-photo="exam"
+                  style="object-position: 45% 30%"
+                  alt="Терапевт оглядає кота"
+                />
+              </div>
+              <div class="gallery-cap">
+                <strong>Терапевтичний огляд</strong>
+                <span>Термометрія, аускультація та оцінка загального стану.</span>
+                <div class="chips">
+                  <span class="chip">30–40 хв</span><span class="chip">Консультація</span>
+                </div>
+                <span>Порада: візьміть список ліків і кормів, які тварина отримує зараз.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-card">
+              <h3>Що входить у первинний огляд</h3>
+              <p>
+                Загальний огляд, термометрія, пальпація, аускультація, рекомендації щодо харчування
+                та профілактики.
+              </p>
+              <div class="chips">
+                <span class="chip">30–40 хв</span><span class="chip">Письмові рекомендації</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <h3>Вакцинація</h3>
+              <p>
+                Підбір препарату за віком і ризиками з внесенням відмітки до ветеринарного паспорта.
+              </p>
+              <div class="chips">
+                <span class="chip">15–20 хв</span><span class="chip">Перед щепленням — огляд</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <h3>Діагностика</h3>
+              <p>УЗД черевної порожнини, рентген у двох проєкціях і базові лабораторні аналізи.</p>
+              <div class="chips">
+                <span class="chip">Висновок у день візиту</span
+                ><span class="chip">8–12 год без корму</span>
+              </div>
+            </div>
+          </div>
+          <div class="why-hours">
+            <h3>Графік роботи</h3>
+            <div class="hrow"><span>Понеділок – субота</span><b>09:00 – 20:00</b></div>
+            <div class="hrow"><span>Неділя</span><b>09:00 – 18:00</b></div>
+            <div class="hrow"><span>Екстрена допомога</span><b>Цілодобово</b></div>
+          </div>
+
+          <div data-perm="manage_services">
+            <div class="section-header" style="margin-top: 34px">
+              <h2 class="sub-h">Керування переліком послуг</h2>
+            </div>
+            <div class="panel-card">
+              <div class="panel-title">Додати нову послугу</div>
+              <form id="serviceForm" onsubmit="addService(event)" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="newServiceName">Назва послуги *</label
+                    ><input
+                      type="text"
+                      id="newServiceName"
+                      required
+                      placeholder="Наприклад: Огляд очей"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="newServicePrice">Ціна (грн) *</label
+                    ><input type="number" id="newServicePrice" min="0" required placeholder="550" />
+                  </div>
+                  <div class="form-group">
+                    <label for="newServiceDuration">Тривалість</label
+                    ><input type="text" id="newServiceDuration" placeholder="Наприклад: 20–30 хв" />
+                  </div>
+                  <div class="form-group full">
+                    <label for="newServiceDesc">Опис послуги</label
+                    ><input
+                      type="text"
+                      id="newServiceDesc"
+                      placeholder="Короткий опис процедури..."
+                    />
+                  </div>
+                </div>
+                <div style="margin-top: 14px">
+                  <button type="submit" class="btn btn-primary">+ Додати послугу</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="table-card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Назва</th>
+                      <th>Опис послуги</th>
+                      <th>Тривалість</th>
+                      <th>Ціна</th>
+                      <th>Дія</th>
+                    </tr>
+                  </thead>
+                  <tbody id="servicesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-doctors" class="tab-section">
+        <div class="page-hero" data-bg-photo="pooch" style="background-position: 80% 28%">
+          <div class="page-hero-inner">
+            <h1>Наші лікарі</h1>
+            <p>
+              Спеціалісти клініки ведуть пацієнтів від першого огляду до відновлення та пояснюють
+              кожен етап лікування.
+            </p>
+            <div class="chips">
+              <span class="chip">8 спеціалістів</span
+              ><span class="chip">Терапія · Хірургія · Дерматологія</span
+              ><span class="chip">Екзоти та птахи</span>
+            </div>
+          </div>
+        </div>
+        <div class="container page-content">
+          <div class="panel-card">
+            <div class="toolbar">
+              <input
+                type="text"
+                id="docSearch"
+                placeholder="Пошук лікаря, спеціалізації або напрямку..."
+                oninput="renderDoctors()"
+              />
+              <select
+                id="docSpec"
+                onchange="renderDoctors()"
+                style="width: auto; min-width: 220px"
+              ></select>
+              <button type="button" class="btn btn-soft" onclick="resetDoctorFilters()">
+                Скинути
+              </button>
+            </div>
+            <div class="result-count" id="docCount"></div>
+          </div>
+
+          <div class="doctors-grid" id="doctorsGrid"></div>
+
+          <div class="feature-split">
+            <div>
+              <div class="feature-badge-row">
+                <div class="feature-icon-box" aria-hidden="true">
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                  </svg>
+                </div>
+                <h3>Як проходить прийом у лікаря</h3>
+              </div>
+              <p>
+                Первинний прийом триває орієнтовно 30–40 хвилин залежно від складності анамнезу.
+              </p>
+              <ul class="checklist">
+                <li>
+                  <strong>Розмова (5–10 хв):</strong> лікар уточнює апетит, питво, активність,
+                  перебіг симптомів і умови утримання.
+                </li>
+                <li>
+                  <strong>Огляд (10–15 хв):</strong> температура, слизові, серце й легені, живіт,
+                  шкіра, вуха, очі та зуби.
+                </li>
+                <li>
+                  <strong>План (5–10 хв):</strong> перелік обстежень, орієнтовний кошторис і
+                  варіанти лікування.
+                </li>
+                <li>
+                  <strong>Підсумок:</strong> письмові рекомендації, дозування та дата контрольного
+                  візиту.
+                </li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Пояснення простою мовою</span
+                ><span class="chip">Кошторис до процедур</span
+                ><span class="chip">Контрольний огляд</span>
+              </div>
+            </div>
+            <div class="feature-side">
+              <div class="feature-photo-box">
+                <img
+                  data-photo="doctor"
+                  style="object-position: 35% 25%"
+                  alt="Лікарка слухає серце ретривера"
+                />
+              </div>
+              <div class="tip-box">
+                <b>Скажіть лікарю все</b>Навіть дрібниці — новий корм, прогулянка в лісі, подряпини,
+                зміна поведінки — допомагають швидше знайти причину.
+              </div>
+            </div>
+          </div>
+
+          <div class="info-row" style="margin-top: 32px">
+            <div class="info-card">
+              <h3>Тривалість прийому</h3>
+              <p>
+                Первинний прийом триває орієнтовно 30–40 хвилин залежно від складності анамнезу.
+              </p>
+              <div class="chips"><span class="chip">Повторний — 15–20 хв</span></div>
+            </div>
+            <div class="info-card">
+              <h3>Підготовка до операції</h3>
+              <p>
+                Голодна пауза та передопераційне обстеження узгоджуються з хірургом і
+                анестезіологом.
+              </p>
+              <div class="chips">
+                <span class="chip">Аналізи крові</span><span class="chip">Оцінка серця</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <h3>Червоні прапорці</h3>
+              <p>
+                Судоми, утруднене дихання, отруєння, травми або відмова від води понад добу —
+                звертайтесь негайно.
+              </p>
+              <div class="chips">
+                <span class="chip chip--terra">Без запису</span
+                ><span class="chip chip--terra">24/7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-about" class="tab-section">
+        <div class="page-hero" data-bg-photo="images" style="background-position: 45% 30%">
+          <div class="page-hero-inner">
+            <h1>Про клініку</h1>
+            <p>
+              Терапія, хірургія, стоматологія та діагностика в одному центрі з акцентом на
+              низькостресовий огляд.
+            </p>
+            <div class="chips">
+              <span class="chip">Низькостресовий огляд</span
+              ><span class="chip">Операційний блок</span><span class="chip">Стаціонар</span>
+            </div>
+          </div>
+        </div>
+        <div class="container page-content">
+          <div class="about-grid">
+            <div>
+              <h2 class="sub-h">Наш підхід</h2>
+              <p>
+                Ми пояснюємо діагноз, альтернативи й вартість до початку маніпуляцій, щоб власник
+                міг ухвалити усвідомлене рішення.
+              </p>
+              <p>
+                Окремі зони очікування, інгаляційний моніторинг анестезії та спокійні оглядові
+                кабінети допомагають знизити стрес у котів і чутливих собак.
+              </p>
+              <p>
+                Після операцій пацієнти перебувають у стаціонарі під наглядом: лікар контролює
+                дихання, пульс, температуру та самопочуття, а власник отримує зрозумілий план
+                догляду вдома.
+              </p>
+              <div class="chips">
+                <span class="chip">Зони очікування для котів і собак</span
+                ><span class="chip">Моніторинг анестезії</span
+                ><span class="chip">Операційний блок</span>
+              </div>
+            </div>
+            <div
+              class="about-photo"
+              data-bg-photo="surgery"
+              role="img"
+              aria-label="Операційний блок клініки"
+            ></div>
+          </div>
+          <h2 class="sub-h">Обладнання</h2>
+          <div class="info-row">
+            <div class="info-card">
+              <h3>УЗД-діагностика</h3>
+              <p>
+                Датчики для дрібних тварин, оцінка органів черевної порожнини та базовий скринінг
+                серця.
+              </p>
+              <div class="chips">
+                <span class="chip">20–30 хв</span><span class="chip">Висновок у день візиту</span>
+              </div>
+              <p><b>Підготовка:</b> 8–12 годин без корму.</p>
+            </div>
+            <div class="info-card">
+              <h3>Рентген</h3>
+              <p>
+                Знімки у двох проєкціях для діагностики травм, опорно-рухового апарату та грудної
+                клітки.
+              </p>
+              <div class="chips">
+                <span class="chip">15–20 хв</span><span class="chip">Дві проєкції</span>
+              </div>
+              <p><b>Підготовка:</b> знімайте відео кульгавості — це допомагає лікарю.</p>
+            </div>
+            <div class="info-card">
+              <h3>Лабораторія</h3>
+              <p>
+                Загальний аналіз крові, біохімія та експрес-тести з оперативною видачею результатів.
+              </p>
+              <div class="chips">
+                <span class="chip">Забір ≈ 10 хв</span><span class="chip">Експрес-тести</span>
+              </div>
+              <p><b>Підготовка:</b> свіжі зразки сечі чи калу — в чистому контейнері.</p>
+            </div>
+          </div>
+          <h2 class="sub-h">Комфорт і безпека</h2>
+          <div class="info-row">
+            <div class="info-card">
+              <h3>Окремі зони очікування</h3>
+              <p>
+                Коти та собаки чекають окремо, щоб знизити стрес і не контактувати з чужими
+                тваринами.
+              </p>
+            </div>
+            <div class="info-card">
+              <h3>Моніторинг анестезії</h3>
+              <p>
+                Під час операцій лікар контролює пульс, дихання, температуру та насичення киснем.
+              </p>
+            </div>
+            <div class="info-card">
+              <h3>Чистота та одноразові матеріали</h3>
+              <p>
+                Поверхні дезінфікують після кожного пацієнта, а голки, рукавички й пелюшки —
+                одноразові.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="tab-reports" class="tab-section">
+        <div class="page-hero" data-bg-photo="exam" style="background-position: 45% 30%">
+          <div class="page-hero-inner">
+            <h1>Звіти та журнал дій</h1>
+            <p>
+              Підсумки прийомів за період, доходи за послугами та лікарями, експорт у CSV і журнал
+              дій користувачів системи.
+            </p>
+            <div class="chips">
+              <span class="chip">Фільтр за періодом</span><span class="chip">Експорт CSV</span
+              ><span class="chip">Друк / PDF</span>
+            </div>
+          </div>
+        </div>
+        <div class="container page-content">
+          <div class="panel-card no-print">
+            <div class="panel-title">Параметри звіту</div>
+            <div class="toolbar filters-row" style="margin-top: 0">
+              <div class="form-group">
+                <label for="repFrom">Дата від</label
+                ><input type="date" id="repFrom" onchange="renderReports()" />
+              </div>
+              <div class="form-group">
+                <label for="repTo">Дата до</label
+                ><input type="date" id="repTo" onchange="renderReports()" />
+              </div>
+              <div class="form-group">
+                <label for="repDoctor">Лікар</label
+                ><select id="repDoctor" onchange="renderReports()"></select>
+              </div>
+            </div>
+            <div class="toolbar" style="margin-top: 12px">
+              <button type="button" class="btn btn-soft" onclick="setReportPeriod(7)">
+                Останні 7 днів
+              </button>
+              <button type="button" class="btn btn-soft" onclick="setReportPeriod(30)">
+                Останні 30 днів
+              </button>
+              <button type="button" class="btn btn-soft" onclick="setReportPeriod(0)">
+                Усі дати
+              </button>
+              <span style="flex: 1"></span>
+              <button
+                type="button"
+                class="btn btn-soft"
+                data-perm="export"
+                onclick="exportReport()"
+              >
+                Експорт CSV
+              </button>
+              <button type="button" class="btn btn-primary" onclick="window.print()">
+                Друк / PDF
+              </button>
+            </div>
+            <div class="result-count" id="repPeriodLabel"></div>
+          </div>
+
+          <div class="report-cards" id="reportCards"></div>
+
+          <div class="report-grid">
+            <div class="panel-card">
+              <div class="panel-title">Дохід за послугами (виконані)</div>
+              <div id="chartServices"></div>
+            </div>
+            <div class="panel-card">
+              <div class="panel-title">Записи за лікарями</div>
+              <div id="chartDoctors"></div>
+            </div>
+          </div>
+
+          <div class="report-tables">
+            <div>
+              <h3>Підсумок за послугами</h3>
+              <div class="table-card">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Послуга</th>
+                        <th>Записів</th>
+                        <th>Виконано</th>
+                        <th>Скасовано</th>
+                        <th>Дохід</th>
+                      </tr>
+                    </thead>
+                    <tbody id="repTableServices"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3>Підсумок за лікарями</h3>
+              <div class="table-card">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Лікар</th>
+                        <th>Записів</th>
+                        <th>Виконано</th>
+                        <th>Скасовано</th>
+                        <th>Дохід</th>
+                      </tr>
+                    </thead>
+                    <tbody id="repTableDoctors"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3>Підсумок за видами тварин</h3>
+              <div class="table-card">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Вид</th>
+                        <th>Записів</th>
+                        <th>Виконано</th>
+                        <th>Скасовано</th>
+                        <th>Дохід</th>
+                      </tr>
+                    </thead>
+                    <tbody id="repTableSpecies"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div data-perm="journal" class="no-print" style="margin-top: 34px">
+            <div class="section-head-row">
+              <div>
+                <h2 class="showcase-heading">Журнал дій</h2>
+                <p class="section-lead">
+                  Хто і що робив у системі: входи, записи, зміни статусів, видалення та експорт.
+                  Зберігається у браузері, останні 500 подій.
+                </p>
+              </div>
+            </div>
+            <div class="panel-card">
+              <div class="toolbar">
+                <input
+                  type="text"
+                  id="jrnSearch"
+                  placeholder="Пошук за користувачем або деталями..."
+                  oninput="renderJournal()"
+                />
+                <select
+                  id="jrnAction"
+                  onchange="renderJournal()"
+                  style="width: auto; min-width: 200px"
+                ></select>
+                <button type="button" class="btn btn-soft" onclick="resetJournalFilters()">
+                  Скинути
+                </button>
+                <button type="button" class="btn btn-soft" onclick="exportJournal()">
+                  Експорт CSV
+                </button>
+              </div>
+              <div class="toolbar" style="margin-top: 12px">
+                <button type="button" class="btn btn-soft" onclick="exportBackup()">
+                  Резервна копія (JSON)
+                </button>
+                <button type="button" class="btn-danger-sm" onclick="clearJournal()">
+                  Очистити журнал
+                </button>
+                <button type="button" class="btn-danger-sm" onclick="resetDemoData()">
+                  Скинути демо-дані
+                </button>
+              </div>
+              <div class="result-count" id="jrnCount"></div>
+            </div>
+            <div class="table-card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Час</th>
+                      <th>Користувач</th>
+                      <th>Роль</th>
+                      <th>Дія</th>
+                      <th>Деталі</th>
+                    </tr>
+                  </thead>
+                  <tbody id="journalTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="foot-inner">
+        <div>
+          <div class="foot-logo">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path
+                d="M6 22 L24 7 L42 22 V41 H6 Z"
+                fill="#e4ece8"
+                stroke="#b8502f"
+                stroke-width="2.6"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M24 35 C24 35 14 29 14 22.5 C14 19 16.8 16.5 19.8 16.5 C21.6 16.5 23.2 17.4 24 18.8 C24.8 17.4 26.4 16.5 28.2 16.5 C31.2 16.5 34 19 34 22.5 C34 29 24 35 24 35 Z"
+                fill="#b8502f"
+              />
+              <path
+                d="M16 25 H20 L22 21 L25 29 L27 25 H32"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>ВетКлініка</span>
+          </div>
+          <p>Планові огляди, діагностика, лікування та цілодобова підтримка домашніх тварин.</p>
+        </div>
+        <div>
+          <h4>Контакти</h4>
+          <a class="foot-phone" href="tel:+380964307623">(096) 430-76-23</a>
+          <p>Екстрена лінія: 24/7</p>
+          <p>info@vetklinika.example</p>
+        </div>
+        <div>
+          <h4>Адреса і години</h4>
+          <p>м. Лісове, вул. Зелена, 14</p>
+          <p>Пн–Сб: 09:00–20:00</p>
+          <p>Нд: 09:00–18:00</p>
+        </div>
+        <div>
+          <h4>Навігація</h4>
+          <div class="foot-links">
+            <button type="button" class="foot-link" onclick="switchTab('appointments')">
+              Головна та записи
+            </button>
+            <button type="button" class="foot-link" onclick="switchTab('patients')">
+              Пацієнти
+            </button>
+            <button type="button" class="foot-link" onclick="switchTab('services')">
+              Послуги та ціни
+            </button>
+            <button type="button" class="foot-link" onclick="switchTab('doctors')">
+              Наші лікарі
+            </button>
+            <button type="button" class="foot-link" onclick="switchTab('about')">
+              Про клініку
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 ВетКлініка. Усі права захищено.</span><span>Політика конфіденційності</span>
+      </div>
+    </footer>
+
+    <div class="auth-screen" id="authScreen" hidden>
+      <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button
+          type="button"
+          class="auth-close"
+          id="authClose"
+          onclick="closeLogin()"
+          aria-label="Закрити"
+          hidden
+        >
+          ×
+        </button>
+        <div class="auth-side" data-bg-photo="hero">
+          <div class="auth-side-inner">
+            <div class="auth-brand">Вет<span>Клініка</span></div>
+            <h2>Автоматизована система ветеринарної клініки</h2>
+            <p>Облік пацієнтів, записів на прийом, послуг і звітів в одному місці.</p>
+            <b>Ролі в системі:</b>
+            <ul>
+              <li>Гість — перегляд послуг, лікарів та інформації про клініку</li>
+              <li>Реєстратор — пацієнти та записи на прийом</li>
+              <li>Лікар — статуси прийомів і звіти</li>
+              <li>Адміністратор — послуги, журнал дій, експорт і резервні копії</li>
+            </ul>
+          </div>
+        </div>
+        <div class="auth-form-wrap">
+          <h2 id="authTitle">Вхід у систему</h2>
+          <p class="auth-hint">Демо-вхід одним натисканням, без введення пароля:</p>
+          <div class="demo-grid">
+            <button type="button" class="demo-btn" onclick="demoLogin('reception')">
+              <b>Реєстратор</b><span>reception@vetklinika.ua</span>
+            </button>
+            <button type="button" class="demo-btn" onclick="demoLogin('doctor')">
+              <b>Лікар</b><span>doctor@vetklinika.ua</span>
+            </button>
+            <button type="button" class="demo-btn" onclick="demoLogin('admin')">
+              <b>Адміністратор</b><span>admin@vetklinika.ua</span>
+            </button>
+            <button type="button" class="demo-btn" onclick="demoLogin('guest')">
+              <b>Увійти як Гість</b><span>Перегляд послуг і лікарів</span>
+            </button>
+          </div>
+          <form id="loginForm" onsubmit="submitLogin(event)" novalidate>
+            <div class="form-group">
+              <label for="loginEmail">Email співробітника</label
+              ><input
+                type="email"
+                id="loginEmail"
+                autocomplete="username"
+                placeholder="admin@vetklinika.ua"
+              />
+            </div>
+            <div class="form-group">
+              <label for="loginPass">Пароль</label
+              ><input type="password" id="loginPass" autocomplete="current-password" />
+            </div>
+            <div class="form-error" id="loginError" role="alert"></div>
+            <button type="submit" class="btn btn-primary btn-block">Увійти в кабінет</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal-backdrop"
+      id="historyModal"
+      hidden
+      onclick="if (event.target === this) closeHistory()"
+    >
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+        <button type="button" class="auth-close" onclick="closeHistory()" aria-label="Закрити">
+          ×
+        </button>
+        <h3 id="historyTitle">Історія запису</h3>
+        <div class="modal-sub" id="historySub"></div>
+        <ul class="timeline" id="historyBody"></ul>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
